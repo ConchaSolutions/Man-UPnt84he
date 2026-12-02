@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivan &amp; Mari – Share your photos</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main class="wrap">
+  <div class="monogram"><img src="assets/monogram.svg" alt="" onerror="this.replaceWith(document.createTextNode('I&M'))"></div>
+  <h1 id="names"></h1>
+  <div class="date" id="date"></div>
+
+  <h2 id="welcome"></h2>
+  <p class="sub" id="sub"></p>
+
+  <label class="btn" id="chooseBtn" for="pick" role="button" tabindex="0"></label>
+  <input id="pick" type="file" accept="image/*" multiple>
+  <label class="btn secondary" id="camBtn" for="cam" role="button" tabindex="0"></label>
+  <input id="cam" type="file" accept="image/*" capture="environment">
+  <p class="hint" id="hint"></p>
+
+  <ul class="list" id="list" aria-live="polite"></ul>
+  <div class="thanks hidden" id="thanks"></div>
+  <a class="link" id="watch" href="slideshow.html"></a>
+</main>
+<script src="config.js"></script>
+<script src="upload.js"></script>
+</body>
+</html>
