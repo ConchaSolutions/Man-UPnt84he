@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billboard lights: how to wire it</title>
+<style>
+  :root { --bg:#f6f4ef; --fg:#1d1d1f; --card:#ffffff; --line:#d9d5cb; --red:#d62828; --blue:#1d6fd6; --accent:#f4a300; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#17181a; --fg:#f1f1f1; --card:#222427; --line:#3a3d42; --red:#ff5a5a; --blue:#5aa2ff; --accent:#ffbf3a; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
+  main { max-width:1000px; margin:0 auto; padding:28px 16px 48px; }
+  h1 { font-size:clamp(24px,4vw,34px); margin:0 0 4px; }
+  .sub { margin:0 0 20px; opacity:.75; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  figure { margin:0; }
+  svg { width:100%; height:auto; display:block; color:var(--fg); }
+  figcaption { font-size:14px; opacity:.8; margin-top:8px; }
+  .rule { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+  .chip { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid var(--line); background:var(--card); border-radius:999px; font-size:14px; }
+  .dot { width:14px; height:14px; border-radius:50%; display:inline-block; }
+  h2 { font-size:20px; margin:28px 0 10px; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .step b.n { display:inline-grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--accent); color:#111; margin-right:8px; }
+  .step h3 { margin:0 0 6px; font-size:17px; display:flex; align-items:center; }
+  .step p { margin:6px 0 0; font-size:15px; }
+  .warn { border-left:5px solid var(--red); background:var(--card); padding:12px 14px; border-radius:8px; margin-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wiring the 3 lights to the switch</h1>
+  <p class="sub">Everything runs from one rule: <b>all reds go together, all blues go together</b>.</p>
+
+  <div class="panel">
+  <figure>
+  <svg viewBox="0 0 960 560" role="img" aria-label="Wiring diagram: battery red wire goes through the push button to the three lamp red wires joined together; the three lamp blue wires are joined together and go back to the battery black wire.">
+    <defs>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffe98a" stop-opacity=".95"/><stop offset="1" stop-color="#ffe98a" stop-opacity="0"/></radialGradient>
+    </defs>
+
+    <!-- WIRES -->
+    <!-- red: battery -> button -->
+    <path d="M180 230 H290" stroke="var(--red)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- red: button -> red bus -->
+    <path d="M370 230 H560" stroke="var(--red)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- red bus -->
+    <path d="M560 110 V430" stroke="var(--red)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- red to lamps -->
+    <path d="M560 110 H690 M560 270 H690 M560 430 H690" stroke="var(--red)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- blue from lamps -->
+    <path d="M790 110 H880 M790 270 H880 M790 430 H880" stroke="var(--blue)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M880 110 V430" stroke="var(--blue)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- black: lamps blue bus -> battery -->
+    <path d="M880 430 V510 H120 V312" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- junction dots -->
+    <g fill="var(--red)"><circle cx="560" cy="230" r="9"/><circle cx="560" cy="110" r="7"/><circle cx="560" cy="270" r="7"/><circle cx="560" cy="430" r="7"/></g>
+    <g fill="var(--blue)"><circle cx="880" cy="110" r="7"/><circle cx="880" cy="270" r="7"/></g>
+    <circle cx="880" cy="430" r="9" fill="currentColor"/>
+
+    <!-- BATTERY BOX -->
+    <rect x="30" y="190" width="150" height="122" rx="10" fill="#2b2b2e" stroke="currentColor" stroke-width="2"/>
+    <text x="105" y="222" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">2×AA</text>
+    <text x="105" y="242" text-anchor="middle" fill="#fff" font-size="13">BATTERY BOX</text>
+    <rect x="62" y="256" width="86" height="22" rx="5" fill="#555"/>
+    <rect x="74" y="259" width="30" height="16" rx="3" fill="#ddd"/>
+    <text x="126" y="272" text-anchor="middle" fill="#fff" font-size="11">ON/OFF</text>
+    <text x="105" y="300" text-anchor="middle" fill="#bbb" font-size="11">(its own switch)</text>
+    <text x="186" y="218" fill="var(--red)" font-size="13" font-weight="700">RED  +</text>
+    <text x="132" y="332" fill="currentColor" font-size="13" font-weight="700" dy="0">BLACK  −</text>
+    <circle cx="180" cy="230" r="5" fill="var(--red)"/>
+    <circle cx="120" cy="312" r="5" fill="currentColor"/>
+
+    <!-- BUTTON -->
+    <rect x="290" y="198" width="80" height="64" rx="10" fill="#2b2b2e" stroke="currentColor" stroke-width="2"/>
+    <circle cx="330" cy="230" r="20" fill="#444" stroke="#888" stroke-width="2"/>
+    <text x="330" y="186" text-anchor="middle" fill="currentColor" font-size="14" font-weight="700">PUSH BUTTON</text>
+    <text x="330" y="284" text-anchor="middle" fill="currentColor" font-size="12" opacity=".75">lights on while pressed</text>
+
+    <!-- LAMPS -->
+    <g id="lamps">
+      <g>
+        <circle cx="740" cy="110" r="52" fill="url(#glow)"/>
+        <rect x="690" y="80" width="100" height="60" rx="12" fill="#f8f3df" stroke="currentColor" stroke-width="2"/>
+        <text x="740" y="106" text-anchor="middle" fill="#111" font-size="14" font-weight="700">LAMP 1</text>
+        <text x="740" y="126" text-anchor="middle" fill="#111" font-size="12">💡</text>
+      </g>
+      <g>
+        <circle cx="740" cy="270" r="52" fill="url(#glow)"/>
+        <rect x="690" y="240" width="100" height="60" rx="12" fill="#f8f3df" stroke="currentColor" stroke-width="2"/>
+        <text x="740" y="266" text-anchor="middle" fill="#111" font-size="14" font-weight="700">LAMP 2</text>
+        <text x="740" y="286" text-anchor="middle" fill="#111" font-size="12">💡</text>
+      </g>
+      <g>
+        <circle cx="740" cy="430" r="52" fill="url(#glow)"/>
+        <rect x="690" y="400" width="100" height="60" rx="12" fill="#f8f3df" stroke="currentColor" stroke-width="2"/>
+        <text x="740" y="426" text-anchor="middle" fill="#111" font-size="14" font-weight="700">LAMP 3</text>
+        <text x="740" y="446" text-anchor="middle" fill="#111" font-size="12">💡</text>
+      </g>
+    </g>
+
+    <!-- wire colour labels near lamps -->
+    <text x="625" y="100" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="700">RED</text>
+    <text x="625" y="260" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="700">RED</text>
+    <text x="625" y="420" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="700">RED</text>
+    <text x="835" y="100" text-anchor="middle" fill="var(--blue)" font-size="12" font-weight="700">BLUE</text>
+    <text x="835" y="260" text-anchor="middle" fill="var(--blue)" font-size="12" font-weight="700">BLUE</text>
+    <text x="835" y="420" text-anchor="middle" fill="var(--blue)" font-size="12" font-weight="700">BLUE</text>
+
+    <!-- JOINT BADGES -->
+    <g font-weight="800" font-size="15" text-anchor="middle">
+      <circle cx="560" cy="170" r="16" fill="var(--accent)"/><text x="560" y="176" fill="#111">2</text>
+      <circle cx="925" cy="270" r="16" fill="var(--accent)"/><text x="925" y="276" fill="#111">3</text>
+    </g>
+    <text x="440" y="130" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">JOIN THE 3 REDS</text>
+    <text x="440" y="148" text-anchor="middle" fill="currentColor" font-size="13" font-weight="700">+ button wire here →</text>
+    <text x="880" y="534" text-anchor="end" fill="currentColor" font-size="13" font-weight="700">JOIN THE 3 BLUES + battery BLACK ↑</text>
+  </svg>
+  <figcaption>Battery red goes through the button, then splits to all 3 lamp reds. All 3 lamp blues join and return to battery black.</figcaption>
+  </figure>
+  </div>
+
+  <div class="rule">
+    <span class="chip"><span class="dot" style="background:var(--red)"></span> Red wires only touch red wires</span>
+    <span class="chip"><span class="dot" style="background:var(--blue)"></span> Blue wires only touch black (battery −)</span>
+    <span class="chip"><span class="dot" style="background:var(--accent)"></span> The button goes in the red line only</span>
+  </div>
+
+  <h2>Do it in 3 steps</h2>
+  <div class="steps">
+    <div class="step">
+      <h3><b class="n">1</b> Test each lamp</h3>
+      <p>Batteries in, holder switch ON. Touch lamp <b style="color:var(--red)">red</b> to battery <b style="color:var(--red)">red</b> and lamp <b style="color:var(--blue)">blue</b> to battery <b>black</b>. It lights? Good. No light? Swap the two wires.</p>
+    </div>
+    <div class="step">
+      <h3><b class="n">2</b> Solder the reds</h3>
+      <p>Twist the <b>3 lamp red wires</b> together with <b>one wire of the button</b>. Solder that bundle. Then solder battery <b style="color:var(--red)">red</b> to the button's <b>other</b> wire.</p>
+    </div>
+    <div class="step">
+      <h3><b class="n">3</b> Solder the blues</h3>
+      <p>Twist the <b>3 lamp blue wires</b> together with the battery <b>black</b> wire. Solder the bundle. Cover it with tape or heat shrink.</p>
+    </div>
+  </div>
+
+  <h2>How it works when done</h2>
+  <div class="steps">
+    <div class="step"><h3>Holder switch OFF</h3><p>Nothing works. Use it as a master off so batteries last.</p></div>
+    <div class="step"><h3>Holder ON, button pressed</h3><p>All 3 lamps light together.</p></div>
+    <div class="step"><h3>Button released</h3><p>Lamps go off. Want them always on? Skip the button and join battery red straight to the 3 lamp reds.</p></div>
+  </div>
+
+  <div class="warn"><b>Careful:</b> never let a bare red wire touch a bare blue or black wire. That is a short circuit. Wrap every joint with tape or heat shrink.</div>
+</main>
+</body>
+</html>
