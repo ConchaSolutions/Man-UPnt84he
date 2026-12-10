@@ -5,9 +5,9 @@ window.WEDDING = {
   scriptUrl: "",
 
   // Public address guests land on (used for the QR code on the slideshow).
-  shareUrl: "https://conchasolutions.com/ivan-and-mari/",
+  shareUrl: "https://conchasolutions.com/ivan-and-maena/",
 
-  names: "Ivan & Mari",
+  names: "Ivan + Maena",
   date: { en: "December 19, 2026", es: "19 de diciembre de 2026" },
 
   slideSeconds: 7,     // time each photo stays on screen

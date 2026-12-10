@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Table card 5x7</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+@page { size: 5in 7in; margin: 0; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 5in; height: 7in; }
+body { background: #fdf9f1; color: #3a3226; font-family: "Cormorant Garamond", Georgia, serif; text-align: center; position: relative; }
+.frame { position: absolute; inset: .22in; border: 1px solid #c9a338; }
+.frame::after { content: ""; position: absolute; inset: 4px; border: 1px solid #e0cd92; }
+.inner { position: absolute; inset: .45in .5in; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.mono { height: 1.25in; }
+.names { font-family: "Great Vibes", cursive; font-size: 40pt; color: #a8802a; line-height: 1; margin-top: -.05in; }
+.date { letter-spacing: .3em; font-size: 9.5pt; font-weight: 600; text-transform: uppercase; color: #8a7d68; margin-top: .06in; }
+.rule { width: 1.6in; height: 1px; background: #c9a338; margin: .12in auto; }
+.en { font-size: 15pt; font-style: italic; font-weight: 500; line-height: 1.15; }
+.es { font-size: 12pt; color: #8a7d68; font-style: italic; margin-top: .03in; }
+.qr { background: #fff; border: 1px solid #e8dcc0; padding: .1in; }
+.qr img { width: 1.85in; height: 1.85in; display: block; }
+.scan { font-size: 10pt; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; line-height: 1.35; }
+.scan small { display: block; font-size: 9pt; letter-spacing: .08em; color: #8a7d68; font-weight: 500; text-transform: none; font-style: italic; }
+.url { font-size: 8pt; letter-spacing: .08em; color: #8a7d68; }
+</style></head>
+<body>
+<div class="frame"></div>
+<div class="inner">
+  <div>
+    <img class="mono" src="monogram.png" alt="">
+    <div class="names">Ivan + Maena</div>
+    <div class="date">December 19 · 2026</div>
+  </div>
+  <div>
+    <div class="en">Share your photos with us</div>
+    <div class="es">Comparte tus fotos con nosotros</div>
+  </div>
+  <div class="qr"><img src="qr.png" alt="QR code"></div>
+  <div>
+    <div class="scan">Scan with your phone camera<small>Escanea con la cámara de tu celular</small></div>
+    <div class="url" style="margin-top:.08in">conchasolutions.com/ivan-and-maena</div>
+  </div>
+</div>
+</body></html>

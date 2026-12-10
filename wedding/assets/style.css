@@ -1,16 +1,18 @@
-/* Placeholder palette – to be replaced with colours/fonts from the invitation. */
+/* Palette and fonts taken from the invitation. */
 :root {
-  --bg: #f7f2ea;
+  --bg: #fdf9f1;
   --bg-dark: #14110f;
-  --ink: #2b2622;
-  --muted: #7a6f65;
-  --accent: #a98458;
+  --ink: #3a3226;
+  --muted: #8a7d68;
+  --accent: #a8802a;
   --accent-ink: #ffffff;
-  --line: #e4dccf;
+  --gold: #c9a338;
+  --line: #e8dcc0;
   --ok: #4d7a56;
   --err: #a8473b;
-  --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
-  --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script: "Great Vibes", "Pinyon Script", cursive;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Cormorant Garamond", Georgia, serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; min-height: 100%; }
@@ -22,20 +24,16 @@ body {
 }
 .wrap { max-width: 480px; margin: 0 auto; padding: 32px 16px 56px; text-align: center; }
 
-.monogram {
-  width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 50%;
-  border: 1px solid var(--accent); display: grid; place-items: center;
-  font-family: var(--serif); font-size: 34px; color: var(--accent); overflow: hidden;
-}
-.monogram img { width: 100%; height: 100%; object-fit: contain; }
-h1 { font-family: var(--serif); font-weight: 500; font-size: 40px; margin: 8px 0 2px; letter-spacing: .02em; }
-.date { color: var(--muted); letter-spacing: .18em; text-transform: uppercase; font-size: 13px; }
-h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 32px 0 8px; }
-.sub { color: var(--muted); line-height: 1.5; margin: 0 auto 24px; max-width: 34ch; }
+.monogram { margin: 0 auto 4px; font-family: var(--script); font-size: 56px; color: var(--gold); line-height: 1; }
+.monogram img { height: 130px; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+h1 { font-family: var(--script); font-weight: 400; font-size: 54px; margin: 4px 0 6px; color: var(--accent); line-height: 1.1; }
+.date { color: var(--muted); letter-spacing: .28em; text-transform: uppercase; font-size: 14px; font-weight: 600; }
+h2 { font-family: var(--serif); font-weight: 500; font-size: 28px; margin: 32px 0 8px; letter-spacing: .04em; font-style: italic; }
+.sub { color: var(--muted); line-height: 1.5; margin: 0 auto 24px; max-width: 34ch; font-size: 19px; }
 
 .btn {
   display: block; width: 100%; padding: 18px 20px; border: 0; border-radius: 999px;
-  background: var(--accent); color: var(--accent-ink); font: 500 18px var(--sans);
+  background: var(--accent); color: var(--accent-ink); font: 600 19px var(--sans); letter-spacing: .08em; text-transform: uppercase;
   cursor: pointer; text-decoration: none; min-height: 56px;
 }
 .btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); margin-top: 12px; }
@@ -63,11 +61,11 @@ body.show { background: var(--bg-dark); color: #fff; overflow: hidden; height: 1
 .layer .bg { position: absolute; inset: -5%; background-size: cover; background-position: center; filter: blur(40px) brightness(.55); }
 .layer .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .corner { position: fixed; z-index: 3; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
-.brand { left: 28px; bottom: 24px; font-family: var(--serif); font-size: 30px; letter-spacing: .04em; }
-.brand small { display: block; font-family: var(--sans); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; opacity: .75; margin-top: 2px; }
+.brand { left: 28px; bottom: 24px; font-family: var(--script); font-size: 44px; color: #e6c766; }
+.brand small { display: block; font-family: var(--serif); color: #fff; font-size: 14px; letter-spacing: .26em; text-transform: uppercase; opacity: .75; margin-top: 2px; }
 .qr { right: 28px; bottom: 24px; background: #fff; color: var(--ink); padding: 10px; border-radius: 12px; text-align: center; font-size: 12px; text-shadow: none; width: 150px; }
 .qr img { width: 130px; height: 130px; display: block; margin: 0 auto 6px; }
-.empty { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; z-index: 2; font-family: var(--serif); font-size: 44px; padding: 24px; }
+.empty { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; z-index: 2; font-family: var(--script); font-size: 64px; padding: 24px; color: #e6c766; }
 .empty .qrbig { background: #fff; padding: 16px; border-radius: 16px; display: inline-block; margin-top: 24px; }
 .empty .qrbig img { width: 260px; height: 260px; display: block; }
 .status { position: fixed; top: 14px; right: 18px; z-index: 4; font-size: 14px; opacity: .8; }

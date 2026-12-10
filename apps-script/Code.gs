@@ -1,5 +1,5 @@
 /**
- * Ivan & Mari – Dec 19th 2026 – guest photo backend (Google Apps Script)
+ * Ivan + Maena – Dec 19th 2026 – guest photo backend (Google Apps Script)
  *
  * Receives photos from the upload page and saves them into one Drive folder.
  * Gives the slideshow page the list of photos in that folder.
