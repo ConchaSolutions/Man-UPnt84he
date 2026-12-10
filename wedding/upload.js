@@ -10,7 +10,6 @@
   $("chooseBtn").textContent = T.choose;
   $("camBtn").textContent = T.camera;
   $("hint").textContent = T.hint;
-  $("watch").textContent = T.watch + " →";
   if (window.IS_DEMO) $("hint").textContent += "  (demo mode)";
 
   // Let keyboard users activate the label-buttons.
