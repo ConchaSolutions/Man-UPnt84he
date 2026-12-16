@@ -1,30 +1,14 @@
 (function () {
   var C = window.WEDDING, T = window.T;
-  // Defaults, so an older config.js (with your Apps Script URL) keeps working untouched.
-  C.ticker = C.ticker || ["Bienvenidos", "Welcome", "Lo que Dios ha unido, que no lo separe el hombre. Mateo 19,6"];
-  C.footerText = C.footerText || "conchasolutions.com/ivan-and-maena";
-  C.poweredBy = C.poweredBy || "@concha_solutions";
   var $ = function (id) { return document.getElementById(id); };
   var params = new URLSearchParams(location.search);
   var adminKey = params.get("admin"); // ?admin=SECRET enables the H (hide) key
 
   document.documentElement.lang = window.LANG;
-  $("date").textContent = C.date[window.LANG].toUpperCase();
-  $("footer").textContent = C.footerText;
-  if ($("poweredName")) $("poweredName").textContent = C.poweredBy;
-  buildTicker();
+  $("names").textContent = C.names;
+  $("date").textContent = C.date[window.LANG];
   if ($("scan")) $("scan").textContent = T.scan;
   $("emptyText").textContent = T.waiting;
-
-  // Scrolling banner: messages repeat, the track slides left forever.
-  function buildTicker() {
-    var track = $("track"), msgs = C.ticker || [];
-    var one = msgs.map(function (m) { return "<span>" + m + "</span>"; }).join('<i>✦</i>') + "<i>✦</i>";
-    var set = one + one + one;
-    track.innerHTML = '<div class="set">' + set + '</div><div class="set">' + set + "</div>";
-    var w = track.firstChild.getBoundingClientRect().width;
-    track.style.animationDuration = Math.max(20, w / 70) + "s"; // ~70 px per second
-  }
 
   var photos = [];          // every photo we know about: {id, t, url?}
   var known = {};           // id -> true

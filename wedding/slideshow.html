@@ -9,8 +9,27 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+  :root { --bar: 56px; }
+  .stage, .empty { bottom: var(--bar) !important; }
+  .brand { bottom: calc(var(--bar) + 20px); text-align: center; }
+  .brand img { height: 19vh; width: auto; display: block; margin: 0 auto; filter: brightness(1.18) drop-shadow(0 0 3px rgba(0,0,0,.85)) drop-shadow(0 2px 10px rgba(0,0,0,.7)); }
+  .brand small { font-size: 1.8vh; opacity: 1; margin-top: 8px; text-shadow: 0 0 4px rgba(0,0,0,.95), 0 1px 10px rgba(0,0,0,.9); }
+  .qr { bottom: calc(var(--bar) + 20px); width: 190px; }
+  .qr .powered { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid #e8dcc0; font-size: 11px; line-height: 1.35; color: #8a6a1f; }
+  .qr .powered b { display: block; font-size: 13px; }
+  .banner { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bar); z-index: 3; display: flex; align-items: center; justify-content: center; background: #ffffff; border-top: 2px solid #c9a338; color: #7a5a14; font-weight: 600; font-family: var(--serif); font-size: 26px; letter-spacing: .1em; }
+  .stage, .empty { top: var(--bar) !important; }
+  .status, .hidden-flash { top: calc(var(--bar) + 14px); }
+  .topbar { position: fixed; left: 0; right: 0; top: 0; height: var(--bar); z-index: 3; overflow: hidden; background: #ffffff; border-bottom: 2px solid #c9a338; color: #7a5a14; font-weight: 600; font-family: var(--serif); font-size: 28px; }
+  .track { display: flex; width: max-content; height: 100%; align-items: center; white-space: nowrap; animation: slide-left 110s linear infinite; }
+  .half { display: flex; align-items: center; }
+  .half i { font-style: normal; font-size: .6em; margin: 0 1.6em; color: #c9a338; }
+  @keyframes slide-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+</style>
 </head>
 <body class="show">
+<div class="topbar"><div class="track"><div class="half"><span>Bienvenidos</span><i>✦</i><span>Welcome</span><i>✦</i><span>Lo que Dios ha unido, que no lo separe el hombre. Mateo 19,6</span><i>✦</i><span>Bienvenidos</span><i>✦</i><span>Welcome</span><i>✦</i><span>Lo que Dios ha unido, que no lo separe el hombre. Mateo 19,6</span><i>✦</i><span>Bienvenidos</span><i>✦</i><span>Welcome</span><i>✦</i><span>Lo que Dios ha unido, que no lo separe el hombre. Mateo 19,6</span><i>✦</i></div><div class="half" aria-hidden="true"><span>Bienvenidos</span><i>✦</i><span>Welcome</span><i>✦</i><span>Lo que Dios ha unido, que no lo separe el hombre. Mateo 19,6</span><i>✦</i><span>Bienvenidos</span><i>✦</i><span>Welcome</span><i>✦</i><span>Lo que Dios ha unido, que no lo separe el hombre. Mateo 19,6</span><i>✦</i><span>Bienvenidos</span><i>✦</i><span>Welcome</span><i>✦</i><span>Lo que Dios ha unido, que no lo separe el hombre. Mateo 19,6</span><i>✦</i></div></div></div>
 <div class="stage" id="stage">
   <div class="layer" id="A"><div class="bg"></div><img class="fg" alt=""></div>
   <div class="layer" id="B"><div class="bg"></div><img class="fg" alt=""></div>
@@ -23,10 +42,9 @@
   </div>
 </div>
 
-<div class="ticker" id="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
-<div class="footer" id="footer"></div>
-<div class="corner brand" id="brand"><img src="assets/monogram.png" alt=""><span id="date"></span></div>
-<div class="corner qr" id="qr"><img src="assets/qr.png" alt="" onerror="document.getElementById('qr').remove()"><span id="scan"></span><span class="powered" id="powered">Powered by<br><b id="poweredName"></b></span></div>
+<div class="corner brand" id="brand"><img src="assets/monogram.png" alt="Ivan + Maena"><span id="names" hidden></span><small id="date"></small></div>
+<div class="corner qr" id="qr"><img src="assets/qr.png" alt="" onerror="document.getElementById('qr').remove()"><span id="scan"></span><span class="powered">Powered by<b>@concha_solutions</b></span></div>
+<div class="banner">conchasolutions.com/ivan-and-maena</div>
 <div class="status hidden" id="status"></div>
 <div class="hidden-flash hidden" id="flash"></div>
 
