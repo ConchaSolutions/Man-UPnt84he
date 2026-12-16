@@ -10,6 +10,11 @@ window.WEDDING = {
   names: "Ivan + Maena",
   date: { en: "December 19, 2026", es: "19 de diciembre de 2026" },
 
+  // Top scrolling banner and bottom banner (white bands, dark-gold text)
+  ticker: ["Bienvenidos", "Welcome", "Lo que Dios ha unido, que no lo separe el hombre. Mateo 19,6"],
+  footerText: "conchasolutions.com/ivan-and-maena",
+  poweredBy: "@concha_solutions",
+
   slideSeconds: 7,     // time each photo stays on screen
   pollSeconds: 10,     // how often the slideshow checks for new photos
   maxPixels: 2000,     // uploads are shrunk to this size (long edge)

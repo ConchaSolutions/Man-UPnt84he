@@ -55,19 +55,33 @@ input[type=file] { display: none; }
 
 /* ---------- Slideshow ---------- */
 body.show { background: var(--bg-dark); color: #fff; overflow: hidden; height: 100vh; cursor: none; }
-.stage { position: fixed; inset: 0; }
+body.show { --top: 58px; --bottom: 54px; --banner-bg: #ffffff; --banner-ink: #7a5a14; --banner-line: #c9a338; }
+.stage { position: fixed; top: var(--top); bottom: var(--bottom); left: 0; right: 0; overflow: hidden; }
 .layer { position: absolute; inset: 0; opacity: 0; transition: opacity 1.4s ease; }
 .layer.on { opacity: 1; }
 .layer .bg { position: absolute; inset: -5%; background-size: cover; background-position: center; filter: blur(40px) brightness(.55); }
 .layer .fg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .corner { position: fixed; z-index: 3; text-shadow: 0 1px 8px rgba(0,0,0,.7); }
-.brand { left: 28px; bottom: 24px; font-family: var(--script); font-size: 44px; color: #e6c766; }
-.brand small { display: block; font-family: var(--serif); color: #fff; font-size: 14px; letter-spacing: .26em; text-transform: uppercase; opacity: .75; margin-top: 2px; }
-.qr { right: 28px; bottom: 24px; background: #fff; color: var(--ink); padding: 10px; border-radius: 12px; text-align: center; font-size: 12px; text-shadow: none; width: 150px; }
+.brand { left: 28px; bottom: calc(var(--bottom) + 22px); text-align: center; letter-spacing: .3em; font-family: var(--serif); font-weight: 600; font-size: 17px; color: #fff; }
+.brand img { display: block; height: 20vh; width: auto; margin: 0 auto 10px; }
+.qr { right: 28px; bottom: calc(var(--bottom) + 22px); background: #fff; color: var(--ink); padding: 10px; border-radius: 12px; text-align: center; font-size: 12px; text-shadow: none; width: 150px; }
 .qr img { width: 130px; height: 130px; display: block; margin: 0 auto 6px; }
-.empty { position: fixed; inset: 0; display: grid; place-items: center; text-align: center; z-index: 2; font-family: var(--script); font-size: 64px; padding: 24px; color: #e6c766; }
+.empty { position: fixed; top: var(--top); bottom: var(--bottom); left: 0; right: 0; display: grid; place-items: center; text-align: center; z-index: 2; font-family: var(--script); font-size: 64px; padding: 24px; color: #e6c766; }
 .empty .qrbig { background: #fff; padding: 16px; border-radius: 16px; display: inline-block; margin-top: 24px; }
 .empty .qrbig img { width: 260px; height: 260px; display: block; }
-.status { position: fixed; top: 14px; right: 18px; z-index: 4; font-size: 14px; opacity: .8; }
-.hidden-flash { position: fixed; top: 14px; left: 18px; z-index: 4; font-size: 14px; }
+.status { position: fixed; top: calc(var(--top) + 12px); right: 18px; z-index: 4; font-size: 14px; opacity: .8; }
+.hidden-flash { position: fixed; top: calc(var(--top) + 12px); left: 18px; z-index: 4; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { .layer { transition: none; } }
+
+/* Banners: white band, dark-gold text, gold rule toward the photo */
+.ticker, .footer { position: fixed; left: 0; right: 0; z-index: 5; background: var(--banner-bg); color: var(--banner-ink); font-family: var(--serif); }
+.ticker { top: 0; height: var(--top); border-bottom: 2px solid var(--banner-line); overflow: hidden; display: flex; align-items: center; font-size: 26px; font-weight: 600; }
+.ticker .track { display: flex; width: max-content; animation: scroll linear infinite; }
+.ticker .set { display: flex; align-items: center; white-space: nowrap; }
+.ticker .set span { padding: 0 26px; }
+.ticker .set i { font-style: normal; color: var(--banner-line); font-size: 18px; }
+@keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.footer { bottom: 0; height: var(--bottom); border-top: 2px solid var(--banner-line); display: grid; place-items: center; font-size: 26px; font-weight: 600; letter-spacing: .15em; }
+.qr .powered { display: block; margin-top: 6px; padding-top: 6px; border-top: 1px solid #e8dcc0; color: #7a5a14; font-size: 10px; line-height: 1.3; }
+.qr .powered b { font-weight: 600; font-size: 11px; }
+@media (prefers-reduced-motion: reduce) { .ticker .track { animation: none; } }
