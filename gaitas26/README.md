@@ -19,3 +19,9 @@ Put your own purchased or permitted copies here.
 | 08 | 08 - Un Feliz Ano Pa Ti.mp3 | Los Tucusitos | 3:10 |
 | 09 | 09 - Feliz Navidad Feliz Ano Nuevo.mp3 | Happy Gaita | 4:31 |
 | 10 | 10 - Este Ano Si.mp3 | Santo Ruidos | 3:23 |
+
+## hora/ - phone time announcements
+
+Male Venezuelan Spanish voice (MBROLA vz1, free for non-commercial use), telephone sound, tone at the end.
+`1155.mp3` to `1159.mp3` are the five requested; `1200.mp3` is an extra.
+The tone starts 1.1 s before the end of each file, so start playing about 5 seconds before the minute (4 seconds for 1200).
