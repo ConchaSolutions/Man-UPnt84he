@@ -8,80 +8,112 @@
 <meta property="og:title" content="Concha Solutions | Photography, Video &amp; Design">
 <meta property="og:description" content="Photography, video and design. Save our contact.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+<meta name="theme-color" content="#11100E">
 <style>
-:root{--paper:#FAF8F4;--ink:#1B1A17;--blue:#0E84C6;--blue-dark:#0B6EA6;--line:#1b1a1726}
+:root{--ink:#11100E;--cream:#FAF8F4;--muted:#b5afa3;--gold:#C9A86A;--line:#c9a86a40}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
-main{max-width:420px;margin:0 auto;padding:40px 24px;text-align:center}
-.logo{width:240px;max-width:100%;height:auto}
-h1{margin:0 0 24px}
-h2{font:600 24px/1.2 'Playfair Display',Georgia,serif;margin:40px 0 16px}
-h3{font-size:14px;margin:16px 0 8px}
-ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;margin:0;padding:0;font-size:14px}
-li{border:1px solid var(--line);border-radius:2px;padding:4px 12px}
-p{margin:0;text-wrap:balance}
-.place{margin-top:8px;font-size:14px;opacity:.75}
-a.btn{display:block;min-height:48px;padding:12px 16px;border:1px solid var(--line);border-radius:2px;color:var(--ink);text-decoration:none;font-weight:600;transition:background-color .2s,color .2s}
-a.btn:hover{background:var(--ink);color:var(--paper)}
-a.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-a.save{margin:32px 0 16px;background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-nav .wide{grid-column:1/-1}
+body{margin:0;background:var(--ink);color:var(--cream);font:300 15px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
+main{max-width:440px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{position:relative;height:72svh;min-height:480px;max-height:620px;overflow:hidden}
+.hero img.slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:slide 25s infinite}
+.slide:nth-of-type(2){animation-delay:5s!important}
+.slide:nth-of-type(3){animation-delay:10s!important}
+.slide:nth-of-type(4){animation-delay:15s!important}
+.slide:nth-of-type(5){animation-delay:20s!important}
+@keyframes slide{0%{opacity:0;transform:scale(1)}6%,20%{opacity:1}26%{opacity:0;transform:scale(1.09)}100%{opacity:0;transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#11100e00 40%,#11100ecc 74%,var(--ink))}
+.title{position:absolute;z-index:1;left:0;right:0;bottom:8px;text-align:center;padding:0 24px}
+.mark{width:56px;height:56px;border-radius:50%;background:var(--cream);padding:8px}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;margin:0}
+h1{font-size:34px;line-height:1.2;margin-top:16px}
+.tag{margin:8px 0 0;font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.body{padding:32px 28px 56px;text-align:center}
+.save{display:block;padding:16px;background:var(--gold);color:var(--ink);font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;transition:background-color .3s}
+.save:hover{background:var(--cream)}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.actions a{padding:18px 0;font-size:13px;transition:color .3s}
+a:hover{color:var(--gold)}
+h2{font-size:22px;font-style:italic;margin:48px 0 16px}
+details{border-top:1px solid var(--line);text-align:left}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:16px;padding:14px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary img{width:60px;height:60px;border-radius:50%;object-fit:cover;background:var(--cream)}
+summary img[src$=".png"]{object-fit:contain;padding:10px}
+h3{font-size:18px;flex:1}
+summary::after{content:"+";color:var(--gold);font-size:22px;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 0 18px 76px;color:var(--muted);font-size:13px;animation:rise .5s both}
+.portfolio{display:inline-block;margin-top:32px;padding-bottom:4px;border-bottom:1px solid var(--gold);font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;margin-top:48px;color:var(--muted);font-size:13px}
+.social a{padding:8px 0}
+.place{margin:24px 0 0;color:var(--muted);font-size:12px}
+.pause{position:absolute;z-index:2;top:12px;right:12px;font-size:11px;letter-spacing:.1em;background:#11100e99;padding:6px 10px;cursor:pointer}
+.pause input{position:absolute;opacity:0;width:1px}
+.pause:focus-within{outline:2px solid var(--gold)}
+.hero:has(.pause input:checked) .slide{animation-play-state:paused}
+.title>*,.body>*{animation:rise .9s both}
+.body>:nth-child(2){animation-delay:.1s}.body>:nth-child(3){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero img.slide:first-of-type{opacity:1}.pause{display:none}}
 </style>
 </head>
 <body>
 <main>
-  <h1><img class="logo" src="logo.png" width="307" height="88" alt="Concha Solutions LLC"></h1>
-  <p class="tagline">Photography&nbsp;· Video&nbsp;· Design</p>
-  <p class="place">West Palm Beach &amp; South Florida · By appointment</p>
-  <a class="btn save" href="concha-solutions.vcf">Save contact</a>
-  <nav aria-label="Contact and links">
-    <a class="btn" href="tel:+15612295995">Call</a>
-    <a class="btn" href="sms:+15612295995">Text</a>
-    <a class="btn" href="mailto:contact@conchasolutions.com">Email</a>
-    <a class="btn" href="https://wa.me/15612295995">WhatsApp</a>
-    <a class="btn wide" href="https://conchasolutions.com/#portfolio">View portfolio</a>
-  </nav>
-  <section aria-labelledby="services">
-    <h2 id="services">Services</h2>
-    <h3>Moments &amp; milestones</h3>
-    <ul>
-      <li>Weddings</li>
-      <li>Engagements</li>
-      <li>Maternity</li>
-      <li>Family &amp; lifestyle</li>
-      <li>Kids &amp; baby</li>
-      <li>Quinceañeras</li>
-      <li>Graduations</li>
-      <li>Bar mitzvahs</li>
-    </ul>
-    <h3>Brands &amp; business</h3>
-    <ul>
-      <li>Headshots</li>
-      <li>Corporate &amp; events</li>
-      <li>Video documentary</li>
-      <li>Fashion</li>
-      <li>Food</li>
-      <li>Real estate</li>
-      <li>Commercial</li>
-      <li>Sports</li>
-      <li>Drone &amp; aerial</li>
-      <li>Graphic design</li>
-      <li>Web design</li>
-    </ul>
-  </section>
-  <section aria-labelledby="social">
-    <h2 id="social">Follow us</h2>
-    <nav aria-label="Social media">
-      <a class="btn" href="https://www.instagram.com/concha_solutions/">Instagram</a>
-      <a class="btn" href="https://www.facebook.com/ConchaSolutions/">Facebook</a>
-      <a class="btn" href="https://www.tiktok.com/@concha_solutions">TikTok</a>
-      <a class="btn" href="https://www.youtube.com/@ConchaSolutions">YouTube</a>
-      <a class="btn" href="https://www.pinterest.com/conchasolutions/">Pinterest</a>
-      <a class="btn" href="https://x.com/ConchaSolutions">X</a>
+  <header class="hero">
+    <img class="slide" src="img/hero1.jpg" alt="Couple embracing as waves break">
+    <img class="slide" src="img/hero2.jpg" alt="Flaming dish served at a restaurant">
+    <img class="slide" src="img/hero3.jpg" alt="Aerial view of a South Florida waterfront">
+    <img class="slide" src="img/hero4.jpg" alt="Football player reaching for a catch">
+    <img class="slide" src="img/hero5.jpg" alt="Quinceañera in a blue gown">
+    <label class="pause"><input type="checkbox">Pause</label>
+    <div class="title">
+      <img class="mark" src="img/mark.png" alt="">
+      <h1>Concha Solutions</h1>
+      <p class="tag">Photo · Film · Design</p>
+    </div>
+  </header>
+  <div class="body">
+    <a class="save" href="concha-solutions.vcf">Save contact</a>
+    <nav class="actions" aria-label="Contact">
+      <a href="tel:+15612295995">Call</a>
+      <a href="sms:+15612295995">Text</a>
+      <a href="mailto:contact@conchasolutions.com">Email</a>
+      <a href="https://wa.me/15612295995">WhatsApp</a>
     </nav>
-  </section>
+    <section aria-labelledby="services">
+    <h2 id="services">What we create</h2>
+    <details name="s">
+      <summary><img src="img/celebrate.jpg" alt=""><h3>Life &amp; celebrations</h3></summary>
+      <p>Weddings · Engagements · Maternity · Family · Kids &amp; baby · Quinceañeras · Graduations · Bar mitzvahs</p>
+    </details>
+    <details name="s">
+      <summary><img src="img/business.jpg" alt=""><h3>Brands &amp; business</h3></summary>
+      <p>Headshots · Corporate &amp; events · Fashion · Food · Real estate · Commercial · Sports</p>
+    </details>
+    <details name="s">
+      <summary><img src="img/film.jpg" alt=""><h3>Film &amp; drone</h3></summary>
+      <p>Video documentary · Drone &amp; aerial</p>
+    </details>
+    <details name="s">
+      <summary><img src="img/mark.png" alt=""><h3>Design &amp; web</h3></summary>
+      <p>Graphic design · Web design</p>
+    </details>
+    </section>
+    <a class="portfolio" href="https://conchasolutions.com/#portfolio">View portfolio</a>
+    <nav class="social" aria-label="Social media">
+      <a href="https://www.instagram.com/concha_solutions/">Instagram</a>
+      <a href="https://www.facebook.com/ConchaSolutions/">Facebook</a>
+      <a href="https://www.tiktok.com/@concha_solutions">TikTok</a>
+      <a href="https://www.youtube.com/@ConchaSolutions">YouTube</a>
+      <a href="https://www.pinterest.com/conchasolutions/">Pinterest</a>
+      <a href="https://x.com/ConchaSolutions">X</a>
+    </nav>
+    <p class="place">West Palm Beach &amp; South Florida · By appointment</p>
+  </div>
 </main>
 </body>
 </html>
