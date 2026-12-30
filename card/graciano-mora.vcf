@@ -1,0 +1,16 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Mora;Graciano;;;
+FN:Graciano Mora
+ORG:Concha Solutions LLC
+TITLE:Photographer · Videographer · Graphic Designer
+TEL;TYPE=CELL,VOICE:+15612295995
+EMAIL;TYPE=INTERNET,WORK:contact@conchasolutions.com
+ADR;TYPE=WORK:;;;West Palm Beach;FL;;USA
+URL:https://conchasolutions.com/
+item1.URL:https://instagram.com/concha_solutions
+item1.X-ABLabel:Instagram
+item2.URL:https://facebook.com/ConchaSolutions
+item2.X-ABLabel:Facebook
+NOTE:Photography in West Palm Beach and South Florida.
+END:VCARD
