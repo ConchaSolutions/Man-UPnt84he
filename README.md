@@ -11,6 +11,6 @@ In the NFC Tools app: Write > Add a record > URL > `https://conchasolutions.com/
 Test on iPhone and Android before locking a tag (locking is permanent).
 
 ## Edit
-Contact details are in `card/index.html` and `card/graciano-mora.vcf`; change both.
+Contact details are in `card/index.html` and `card/concha-solutions.vcf`; change both.
 
 `card-qr.png` is a QR code for the same address.

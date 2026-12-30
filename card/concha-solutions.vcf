@@ -1,0 +1,24 @@
+BEGIN:VCARD
+VERSION:3.0
+N:;;;;
+FN:Concha Solutions
+ORG:Concha Solutions LLC
+TEL;TYPE=CELL,VOICE:+15612295995
+EMAIL;TYPE=INTERNET,WORK:contact@conchasolutions.com
+ADR;TYPE=WORK:;;;West Palm Beach;FL;;USA
+URL:https://conchasolutions.com/
+NOTE:Services: weddings\, engagements\, maternity\, family\, kids\, quinceañeras\, graduations\, bar mitzvahs\, headshots\, corporate events\, video\, fashion\, food\, real estate\, commercial\, sports\, drone and aerial\, graphic design\, web design.
+X-ABShowAs:COMPANY
+item1.URL:https://www.instagram.com/concha_solutions/
+item1.X-ABLabel:Instagram
+item2.URL:https://www.facebook.com/ConchaSolutions/
+item2.X-ABLabel:Facebook
+item3.URL:https://www.tiktok.com/@concha_solutions
+item3.X-ABLabel:TikTok
+item4.URL:https://www.youtube.com/@ConchaSolutions
+item4.X-ABLabel:YouTube
+item5.URL:https://www.pinterest.com/conchasolutions/
+item5.X-ABLabel:Pinterest
+item6.URL:https://x.com/ConchaSolutions
+item6.X-ABLabel:X
+END:VCARD
